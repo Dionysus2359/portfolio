@@ -1,6 +1,6 @@
 export const studio = {
   headline: { opening: "Made to", bridge: "feel", ending: "different." },
-  introduction: ["I design and build websites", "with character."],
+  introduction: ["I’m Om. I design the interface", "and build the systems behind it."],
   descriptor: "Creative developer / India",
   cta: "Explore my work",
   artwork: {

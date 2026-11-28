@@ -9,7 +9,7 @@ export function AuditEvidence() {
     >
       <div data-reveal>
         <span className="eyebrow" style={{ color: "var(--accent-soft)" }}>
-          From the actual saved report
+          Sample audit report
         </span>
         <h2 id="saved-evidence-title">
           A finding you can
@@ -17,9 +17,7 @@ export function AuditEvidence() {
           <span className="serif">follow back.</span>
         </h2>
         <p>
-          This excerpt comes from the project’s example report, captured on 13
-          October 2026. It describes that saved sample, rather than the current
-          state of the website.
+          The audit traced an unnamed link to its page and suggested a fix for screen reader users.
         </p>
       </div>
       <div className={styles.reportExcerpt} data-reveal>
@@ -43,8 +41,7 @@ export function AuditEvidence() {
           </p>
         </div>
         <small>
-          Source: examples/final-report.md · saved audit sample · not a live
-          scan
+          Saved report · 13 October 2026 · examples/final-report.md
         </small>
       </div>
     </section>

@@ -40,7 +40,7 @@ export default function Home() {
       <section className={styles.work} id="work">
         <div className={styles.sectionHeading} data-reveal-group>
           <div>
-            <span className="eyebrow muted" data-reveal>Selected work / 01—03</span>
+            <span className="eyebrow muted" data-reveal>Selected work</span>
             <h2>
               <span className={styles.headingLine}><span data-reveal data-reveal-line>A little character.</span></span>
               <span className={styles.headingLine}><span className="serif" data-reveal data-reveal-line>A lot of intent.</span></span>

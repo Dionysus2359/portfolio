@@ -8,22 +8,22 @@ export const projects: PortfolioProject[] = [
     shortTitle: "ACM SNU",
     category: "Community, reimagined",
     summary:
-      "A home for the people who build things. An official chapter website with a playful world of its own.",
-    role: "Independent design & development",
+      "I designed and built our chapter’s pixel-art website independently. I also lead 30+ student developers on web projects and technical events.",
+    role: "Development Lead",
     contribution: [
       "Designed and built the official ACM SNU website independently.",
-      "Brought chapter information, events and people into one cohesive experience.",
-      "Built a distinctive interactive identity around a pixel-art world.",
+      "Organised chapter events, team profiles and the arcade so students could reach each from the homepage.",
+      "Designed pixel-art characters and quest boards into the chapter experience.",
     ],
     technologies: ["React", "Creative frontend", "Responsive design"],
     liveUrl: "https://snu.acm.org/",
     poster: {
       src: "/media/projects/acm/desktop.webp",
-      alt: "The actual ACM SNIoE homepage, with a pixel-art character, purple clouds and an invitation to the computing community",
+      alt: "The ACM SNIoE homepage, with a pixel-art character, purple clouds and an invitation to the computing community",
       width: 1600,
       height: 904,
       kind: "capture",
-      caption: "Screenshot supplied by Om · October 2026",
+      caption: "The chapter’s pixel-art homepage",
     },
     screenshots: [
       {
@@ -32,7 +32,7 @@ export const projects: PortfolioProject[] = [
         width: 1600,
         height: 900,
         caption:
-          "Featured events, presented as quests inside the chapter’s pixel-art world. Screenshot supplied by Om.",
+          "Chapter events appear as quests on a pixel-art noticeboard.",
       },
     ],
     mobilePoster: {
@@ -55,13 +55,8 @@ export const projects: PortfolioProject[] = [
       },
       {
         title: "Build beyond the opening screen.",
-        body: "The site includes responsive layouts, event navigation and team interactions. The live site is linked so the complete experience can be inspected.",
+        body: "Students can browse events, open member profiles and play the arcade games on the chapter site.",
       },
-    ],
-    evidenceNotes: [
-      "Desktop and events screenshots supplied by Om on 20 October 2026; mobile view captured from the live site. The website may evolve.",
-      "Independent authorship is supplied by Om and credited in the live site's footer.",
-      "A separately deployed historical archive and recordings are not yet available.",
     ],
     photographs: [],
   },
@@ -72,22 +67,22 @@ export const projects: PortfolioProject[] = [
     shortTitle: "Surge",
     category: "Built for the big game",
     summary:
-      "A bold festival platform, redesigned and rearchitected to bring the energy of sport to the screen.",
-    role: "Redesign, rearchitecture & maintenance",
+      "I led the redesign of Surge’s sports festival platform, which recorded 1,801 participant registrations.",
+    detailSummary: "I led the redesign of Surge’s sports festival website and reworked its backend. The portal recorded 1,801 participant registrations across 350+ teams from approximately 134 universities across India.",
+    role: "Web Development Lead",
     contribution: [
       "Redesigned and rearchitected an existing festival platform.",
       "Developed and maintained the Next.js website end to end.",
-      "Worked within an existing platform rather than claiming its original creation.",
     ],
     technologies: ["Next.js", "TypeScript", "Full-stack development"],
     liveUrl: "https://surgesnu.com/",
     poster: {
       src: "/media/projects/surge/desktop.webp",
-      alt: "The actual Surge sports festival website with its bold sports identity and event navigation",
+      alt: "The Surge sports festival website with its bold sports identity and event navigation",
       width: 1600,
       height: 900,
       kind: "capture",
-      caption: "Screenshot supplied by Om · October 2026",
+      caption: "The Surge sports festival homepage",
     },
     screenshots: [
       {
@@ -96,7 +91,7 @@ export const projects: PortfolioProject[] = [
         width: 1600,
         height: 899,
         caption:
-          "The campus guide, with place search, category filters and venue details visible in Om’s supplied capture.",
+          "The campus guide lets teams search for venues and filter the map.",
       },
     ],
     mobilePoster: {
@@ -118,14 +113,9 @@ export const projects: PortfolioProject[] = [
         body: "The redesign was paired with rearchitecture and end-to-end development in Next.js. This was work on an existing platform, including its ongoing maintenance.",
       },
       {
-        title: "Show the shipped experience.",
-        body: "The opening sets the festival’s tone; the supplied campus-guide view shows the more practical side of the platform, with place filters and venue details. The public site is linked for exploration.",
+        title: "Help teams find their venue.",
+        body: "Teams can look up their venue and see where it sits on campus before they arrive for a match.",
       },
-    ],
-    evidenceNotes: [
-      "Desktop and campus-guide screenshots supplied by Om on 20 October 2026; mobile view captured from the live site. These are not a frozen archive.",
-      "The original platform predates Om's redesign and rearchitecture.",
-      "Operational integrations remain on the real site; none are replicated in this portfolio.",
     ],
     photographs: [],
   },
@@ -136,12 +126,13 @@ export const projects: PortfolioProject[] = [
     shortTitle: "Brand Audit",
     category: "From evidence to action",
     summary:
-      "An evidence-led website audit that turns crawlability, content and engagement findings into useful next steps.",
-    role: "Team project · audit tooling",
+      "Our three-person team won first place at the Adobe India Hackathon 2026 grand finale with a tool that turns website audit findings into a repair plan.",
+    role: "Audit orchestration and validation",
+    certificateUrl: "/media/projects/adobe/winner.webp",
     contribution: [
-      "Contributed to a team-built website audit tool for the Adobe hackathon.",
-      "The project examines bounded website evidence and produces prioritised recommendations.",
-      "The team won first prize, as reported by Om; exact event wording and individual responsibilities await final verification.",
+      "Implemented the workflow that runs the audit stages against one website snapshot.",
+      "Implemented evidence validation for audit findings.",
+      "Contributed to the report and repair exports, including affected pages and checks for each fix.",
     ],
     technologies: ["Python", "Structured reports", "Agent workflows"],
     poster: {
@@ -161,18 +152,12 @@ export const projects: PortfolioProject[] = [
       },
       {
         title: "Keep findings traceable.",
-        body: "The project composes and deduplicates findings, records supporting evidence, prioritises actions and emits structured reports. The portfolio experiment below uses explicitly illustrative local data.",
+        body: "The project composes and deduplicates findings, records supporting evidence, prioritises actions and emits structured reports.",
       },
       {
-        title: "Be precise about what is known.",
-        body: "A website audit can identify inspectable issues. It cannot, on its own, prove live AI-answer visibility, ranking gains or sales impact. Team and award photography will be added when supplied.",
+        title: "Give site owners a way to check each fix.",
+        body: "Each repair export pairs a recommended change with its affected pages and acceptance checks, so the site owner can verify the result.",
       },
-    ],
-    evidenceNotes: [
-      "Architecture checked against the project's local README on 20 October 2026.",
-      "Team first-prize result is user-reported. Exact event title, award evidence and Om's individual contribution need confirmation before final public release.",
-      "The visual is an explanatory process diagram, not a screenshot of an audit dashboard.",
-      "Adobe is the hackathon context; no employment or endorsement is implied.",
     ],
     photographs: [],
   },

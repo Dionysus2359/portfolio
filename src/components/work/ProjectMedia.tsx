@@ -38,7 +38,7 @@ export function ProjectMedia({
         />
         <figcaption className={styles.mediaCaption}>
           {project.poster.kind === "capture"
-            ? project.poster.caption || "Live-site capture · October 2026"
+            ? project.poster.caption || "Project homepage"
             : "Project architecture · explanatory diagram"}
           <span>
             {project.poster.kind === "capture"

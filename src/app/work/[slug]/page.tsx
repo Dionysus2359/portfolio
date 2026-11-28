@@ -25,7 +25,7 @@ export async function generateMetadata({
     description: project.summary,
     alternates: { canonical: `/work/${slug}/` },
     openGraph: {
-      title: `${project.title} — Om Tiwari`,
+      title: `${project.title} · Om Tiwari`,
       description: project.summary,
     },
   };
@@ -56,7 +56,12 @@ export default async function ProjectPage({
           <span style={{ color: project.accent }}>.</span>
         </h1>
         <div className={styles.caseIntro} data-arrival>
-          <p>{project.summary}</p>
+          <p>{project.detailSummary ?? project.summary}</p>
+          {project.certificateUrl && (
+            <a href={project.certificateUrl} className="text-link">
+              View award certificate <Arrow diagonal />
+            </a>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -160,10 +165,6 @@ export default async function ProjectPage({
               <br />
               <span className="serif">mobile experience.</span>
             </h2>
-            <p>
-              The project on a narrow screen, captured from the actual public
-              website. Explore the live site to try its interactions.
-            </p>
             {project.liveUrl && (
               <a
                 className="text-link"
@@ -193,14 +194,6 @@ export default async function ProjectPage({
           ))}
         </section>
       )}
-      <section className={styles.evidence} data-reveal-group>
-        <h2 className="eyebrow" data-reveal>Context & evidence</h2>
-        <ul data-reveal>
-          {project.evidenceNotes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
-      </section>
       <section className={styles.nextProject} data-reveal-group data-rule-reveal>
         <span className="eyebrow muted" data-reveal>Next project / {next.number}</span>
         <Link href={`/work/${next.slug}/`} data-reveal>

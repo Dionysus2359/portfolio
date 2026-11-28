@@ -34,8 +34,10 @@
   line-height: 1.9;
   color: var(--muted);
 }
-.aboutContent > .text-link {
-  font-size: 12px;
+.aboutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
   margin-top: 25px;
 }
 .approach {

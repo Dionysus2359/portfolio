@@ -32,24 +32,22 @@ export function AboutSection() {
         </h2>
         <div className={styles.aboutCopy}>
           <p data-reveal>
-            I’m Om Tiwari, a creative developer at Shiv Nadar University. I like
-            the space where design and engineering meet — where an idea becomes
-            something you can actually use.
+            I’m Om Tiwari, a creative developer at Shiv Nadar University.
+            I lead web development for our ACM chapter and Surge, our sports festival.
+            I’ll be joining Adobe as a Product Intern.
           </p>
           <p data-reveal>
-            From a playful computing community to a full festival platform, I
-            care about how a website feels and how well it works. I bring both
-            sides to the same table.
+            At Civics Unplugged, I built Fellowship and Academy pages that help
+            students find their way into both programs.
           </p>
         </div>
-        <a
-          href={profile.linkedin}
-          className="text-link"
-          target="_blank"
-          rel="noreferrer"
-        >
-          More about me <Arrow diagonal />
-        </a>
+        <div className={styles.aboutLinks}>
+          <a className="text-link" href={profile.resume}>View resume (PDF)</a>
+          <a className="text-link" href={profile.linkedin}>LinkedIn <Arrow diagonal /></a>
+          <a className="text-link" href={profile.recommendation}>
+            Read the Civics Unplugged recommendation (PDF) <Arrow diagonal />
+          </a>
+        </div>
         <div className={styles.approach} data-reveal-group>
           <div data-reveal>
             <span>01</span>

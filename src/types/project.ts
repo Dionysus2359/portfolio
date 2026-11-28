@@ -17,6 +17,8 @@ export interface PortfolioProject {
   shortTitle: string;
   category: string;
   summary: string;
+  detailSummary?: string;
+  certificateUrl?: string;
   role: string;
   contribution: string[];
   technologies: string[];
@@ -40,6 +42,5 @@ export interface PortfolioProject {
   accent: string;
   problem: string;
   decisions: { title: string; body: string }[];
-  evidenceNotes: string[];
   photographs: EditorialPhoto[];
 }

@@ -17,6 +17,7 @@ export function Footer() {
       <div className={styles.footerBottom}>
         <span>© {new Date().getFullYear()} Om Tiwari</span>
         <div>
+          <a href={profile.resume}>View resume (PDF)</a>
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub <Arrow diagonal />
           </a>

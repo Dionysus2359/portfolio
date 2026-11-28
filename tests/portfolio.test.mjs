@@ -47,9 +47,15 @@ test("every project has real local media and a complete independent case-study r
       assert.equal(actual.height, media.height, `${media.src} height`);
     }
     assert.ok(project.decisions.length >= 3);
-    assert.ok(project.evidenceNotes.length >= 2);
     const html = await readFile(`out/work/${project.slug}/index.html`, "utf8");
     assert.ok(html.includes(project.title));
+    assert.ok(html.includes(project.role));
+    assert.ok(html.includes(project.detailSummary ?? project.summary));
+    assert.doesNotMatch(html, /Context (?:&amp;|&) evidence/);
+    if (project.certificateUrl) {
+      assert.ok(html.includes(project.certificateUrl));
+      await access(`out${project.certificateUrl}`);
+    }
     assert.ok(html.includes("The idea behind"));
     for (const screenshot of project.screenshots || []) {
       assert.ok(html.includes(screenshot.src));
