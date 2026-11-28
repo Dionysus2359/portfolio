@@ -33,6 +33,7 @@ export function AboutSection() {
         <div className={styles.aboutCopy}>
           <p data-reveal>
             I’m Om Tiwari, a creative developer at Shiv Nadar University.
+            <br />
             I lead web development for our ACM chapter and Surge, our sports festival.
             I’ll be joining Adobe as a Product Intern.
           </p>
@@ -44,6 +45,9 @@ export function AboutSection() {
         <div className={styles.aboutLinks}>
           <a className="text-link" href={profile.resume}>View resume (PDF)</a>
           <a className="text-link" href={profile.linkedin}>LinkedIn <Arrow diagonal /></a>
+          <a className="text-link" href={profile.civicsUnplugged}>
+            Visit Civics Unplugged <Arrow diagonal />
+          </a>
           <a className="text-link" href={profile.recommendation}>
             Read the Civics Unplugged recommendation (PDF) <Arrow diagonal />
           </a>
