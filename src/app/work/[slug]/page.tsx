@@ -67,7 +67,7 @@ export default async function ProjectPage({
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-link"
+              className={`text-link ${styles.liveLink}`}
             >
               Visit live website <Arrow diagonal />
             </a>

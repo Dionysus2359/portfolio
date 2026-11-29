@@ -17,36 +17,49 @@
   letter-spacing: -.05em;
 }
 .intro h2 span:last-child { color: #b9d0bd; }
-.list { display: grid; gap: 12px; margin: 0; }
+.list { margin: 0; }
 .service {
-  --service-surface: #dce5d2;
-  --service-ink: #193d31;
-  --service-copy: #304e42;
-  --service-accent: #52745a;
+  --service-accent: var(--accent-soft);
   position: relative;
-  background: var(--service-surface);
-  color: var(--service-ink);
-  padding: clamp(20px, 2.25vw, 34px) clamp(22px, 3vw, 50px);
+  isolation: isolate;
+  padding: clamp(22px, 2vw, 36px) clamp(12px, 2vw, 40px);
 }
-.service:nth-child(2) { --service-surface: #ebd3bd; --service-ink: #663525; --service-copy: #634336; --service-accent: #a4533c; }
-.service:nth-child(3) { --service-surface: #ded6e7; --service-ink: #4a375e; --service-copy: #4d4359; --service-accent: #80649a; }
-.service:nth-child(4) { --service-surface: #c7ddd9; --service-ink: #1a4851; --service-copy: #2c5053; --service-accent: #467c83; }
+.service:nth-child(2) { --service-accent: #e6b9a3; }
+.service:nth-child(3) { --service-accent: #c6a9e2; }
+.service:nth-child(4) { --service-accent: #b9d0bd; }
 .service::before {
   content: "";
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 3px;
-  background: var(--service-accent);
-  transform-origin: top;
-  transform: scaleY(var(--rule-progress, 1));
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rule) 58%, transparent);
+  transform-origin: left;
+  transform: scaleX(var(--rule-progress, 1));
 }
-.service dt { font-size: clamp(21px, 2.1vw, 34px); line-height: 1.2; letter-spacing: -.035em; font-weight: 500; }
-.service dd { margin: 7px 0 0; color: var(--service-copy); max-width: 53ch; font-size: 15px; }
+.service dt {
+  color: var(--service-accent);
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(29px, 3vw, 53px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.service dd { margin: 12px 0 0; color: var(--muted); max-width: 50ch; font-size: clamp(17px, 1.2vw, 19px); line-height: 1.55; }
 
 @media (hover: hover) and (pointer: fine) {
+  .service::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--service-accent) 12%, transparent), transparent 74%);
+    opacity: 0;
+  }
+  .service:hover::before { background: linear-gradient(90deg, var(--service-accent), var(--rule) 47%, transparent); }
+  .service:hover::after { opacity: 1; }
+  :global(html[data-motion="full"]) .service::after { transition: opacity var(--time-hover) var(--ease-out); }
   :global(html[data-motion="full"]) .service dt { transition: translate var(--time-hover) var(--ease-out); }
-  :global(html[data-motion="full"]) .service:hover dt { translate: 7px; }
+  :global(html[data-motion="full"]) .service:hover dt { translate: 6px; }
 }
 @media (max-width: 767px) {
   .section { grid-template-columns: minmax(0, 1fr); }

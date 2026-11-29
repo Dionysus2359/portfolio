@@ -17,14 +17,14 @@
 .intro > div > p {
   margin-top: 28px;
   max-width: 460px;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--muted);
 }
 .contactInfo {
   padding-bottom: 5px;
 }
 .contactInfo p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 10px;
 }
@@ -39,7 +39,7 @@
   margin-top: 20px;
 }
 .contactInfo > div > a {
-  font-size: 12px;
+  font-size: 14px;
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -62,7 +62,7 @@
 }
 .form label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 .form label > span {
@@ -71,7 +71,6 @@
 }
 .form .optional {
   color: var(--muted);
-  font-size: 12px;
   font-weight: 400;
 }
 .form input,
@@ -84,14 +83,14 @@
   border-bottom: 1px solid var(--rule);
   padding: 15px 0;
   color: var(--foreground);
-  font-size: 14px;
+  font-size: 16px;
   border-radius: 0;
   resize: vertical;
 }
 .form input::placeholder,
 .form textarea::placeholder {
   color: #92918c;
-  font-size: 13px;
+  font-size: 15px;
 }
 .form select {
   min-height: 57px;
@@ -109,7 +108,7 @@
   border: none;
 }
 .delivery {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 @media (max-width: 700px) {
@@ -124,9 +123,6 @@
   }
   .intro h1 {
     font-size: 65px;
-  }
-  .intro > div > p {
-    font-size: 13px;
   }
   .form {
     gap: 30px;

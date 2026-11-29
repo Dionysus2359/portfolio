@@ -130,17 +130,17 @@
   align-items: start;
 }
 .chapterBottom > p {
-  font-size: 14px;
+  font-size: clamp(16px, 1.3vw, 18px);
   max-width: 420px;
   color: var(--muted);
 }
 .chapterBottom > div > p {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 7px;
 }
 .chapterBottom > a {
   padding-top: 4px;
-  font-size: 12px;
+  font-size: 14px;
   gap: 30px;
 }
 .caseHero {
@@ -151,7 +151,7 @@
   align-items: center;
   gap: 15px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 58px;
   min-height: 44px;
 }
@@ -174,6 +174,7 @@
   color: var(--muted);
   font-size: clamp(17px, 1.65vw, 23px);
 }
+.caseIntro .liveLink { font-size: 16px; }
 .caseVisual {
   padding: 0 var(--gutter);
 }
@@ -188,9 +189,10 @@
   flex-direction: column;
   gap: 38px;
 }
+.caseAside h2 { font-size: 14px; }
 .caseAside p,
 .caseAside li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 10px;
 }
@@ -369,14 +371,11 @@
   }
   .chapterBottom > p {
     width: 100%;
-    font-size: 13px;
   }
   .chapterBottom > div > p {
     max-width: 170px;
-    font-size: 11px;
   }
   .chapterBottom > a {
-    font-size: 11px;
     gap: 15px;
   }
   .caseHero {
@@ -533,21 +532,6 @@
   }
 }
 
-.chapterBottom > p {
-  font-size: 16px;
-}
-.chapterBottom > div > p {
-  font-size: 13px;
-}
-@media (max-width: 600px) {
-  .chapterBottom > p {
-    font-size: 14px;
-  }
-  .chapterBottom > div > p {
-    font-size: 12px;
-  }
-}
-
 /* Editorial chapters share the poster's materials; the supplied screens stay true to their colours. */
 .work { padding: 0; background: var(--ivory); color: var(--deep); --muted: #4b6558; --rule: #082a2530; --accent-soft: #a72b22; }
 .sectionHeading { padding: 105px var(--gutter) 95px; margin: 0; }
@@ -599,16 +583,16 @@
  .sectionHeading p { max-width: 320px; }
  .chapter { padding-top: 38px; padding-bottom: 45px; }
  .projectTitle h3 { font-size: 40px; }
- .projectIndex { font-size: 10px; gap: 22px; }
- .projectIndex .eyebrow { font-size: 8px; }
+ .projectIndex { gap: 22px; }
  .media { padding: 16px 3.5% 0; }
  .media.adobe { padding: 0; }
  .caseHero h1 { font-size: clamp(45px, 12vw, 62px); overflow-wrap: anywhere; }
 }
 
 /* Text and evidence stay legible at the smallest chapter sizes. */
-.mediaCaption, .mediaCaption > span, .detailFigure figcaption, .reportExcerpt span, .reportExcerpt small,
-.decision > span, .editorialPhoto figcaption, .projectIndex, .projectIndex :global(.eyebrow) { font-size: 12px; }
+.mediaCaption, .detailFigure figcaption, .editorialPhoto figcaption { font-size: 14px; }
+.mediaCaption > span, .detailFigure figcaption > span, .reportExcerpt span, .reportExcerpt small,
+.decision > span, .projectIndex { font-size: 13px; }
 .editorialPhoto img, .media.adobe > a > img { display: block; width: 100%; height: auto; }
 .media.adobe > a { display: block; }
 .portrait img { aspect-ratio: 3 / 4; }
@@ -616,6 +600,5 @@
 .photos h2 { font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(36px, 5vw, 76px); font-weight: 500; line-height: 1.08; letter-spacing: -.05em; }
 .photos > div > p { font-size: clamp(16px, 1.3vw, 20px); color: var(--muted); max-width: 33em; margin: 20px 0; }
 @media (max-width: 600px) {
-  .mediaCaption { font-size: 12px; }
   .projectIndex :global(.eyebrow) { letter-spacing: .09em; }
 }

@@ -41,14 +41,14 @@
 .details { margin-top: 25px; }
 .introduction { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400; font-size: clamp(27px, 2.75vw, 49px); line-height: 1.08; font-optical-sizing: none; font-variation-settings: "opsz" var(--serif-optical-size); letter-spacing: -.045em; max-width: 660px; }
 .descriptor {
-  width: fit-content; max-width: 100%; color: var(--ivory); text-transform: uppercase; font-size: 12px;
+  width: fit-content; max-width: 100%; color: var(--ivory); text-transform: uppercase; font-size: 13px;
   letter-spacing: .18em; margin: 24px 0 0; padding-block: 3px; text-shadow: 0 1px 5px var(--deep);
 }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 21px; }
-.cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 38px; min-height: 48px; padding: 12px 20px; border: 1px solid #f2eddea6; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; background: #041b18a8; backdrop-filter: blur(4px); transition: color .3s, background .3s; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 21px; }
+.cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 38px; min-height: 48px; padding: 12px 20px; border: 1px solid #f2eddea6; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; background: #041b18a8; backdrop-filter: blur(4px); transition: color .3s, background .3s; }
 .cta:is(:hover, :focus-visible) { color: var(--deep); background: var(--ivory); }
 .cta svg { width: 20px; }
-.servicesLink { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding-block: 6px; text-decoration: underline; text-underline-offset: 5px; text-shadow: 0 1px 5px var(--deep); }
+.servicesLink { justify-content: center; }
 .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .projectIndex { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(850px, 75%); }
 .projectIndex a { display: flex; align-items: flex-start; gap: clamp(10px, 1vw, 18px); padding: 0 clamp(14px, 1.45vw, 28px); border-left: 1px solid #f2eddea6; min-height: 44px; min-width: 0; }
@@ -92,7 +92,7 @@
   .introduction { font-size: clamp(24px, 6.5vw, 37px); line-height: 1.12; max-width: 310px; text-wrap: balance; }
   .desktopBreak { display: none; }
   .artwork img { object-position: var(--scene-position-mobile); }
-  .descriptor { font-size: 11px; margin-top: 16px; letter-spacing: .13em; }
+  .descriptor { font-size: 12px; margin-top: 16px; letter-spacing: .13em; }
   .actions { margin-top: 14px; column-gap: 12px; }
   .scrollNote { display: none; }
 }
@@ -116,23 +116,32 @@
   .details, .descriptor, .actions { margin-top: 6px; }
 }
 @media (max-width: 767px), (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
-  .cta { gap: 35px; min-height: 46px; padding: 10px 15px; font-size: 9px; letter-spacing: .2em; background: #041b1840; }
+  .cta { gap: 35px; min-height: 46px; padding: 10px 15px; font-size: 10px; letter-spacing: .16em; background: #041b1840; }
   .projectIndex { width: 100%; grid-template-columns: 1fr; }
   .projectIndex a { padding: 12px 0; border: 0; border-top: 1px solid #f2eddea6; min-height: 45px; gap: 22px; }
   .number { font-size: 11px; }
   .indexName { padding: 0; border: 0; font-size: 11px; letter-spacing: .18em; }
   .indexName svg { opacity: 1; transform: none; }
 }
+@media (max-width: 359px) {
+  .actions { column-gap: 7px; }
+  .cta { gap: 24px; padding-inline: 12px; }
+  .servicesLink { padding-inline: 8px; }
+}
 @media (prefers-reduced-motion: reduce) { .light, .headlineLight { display: none; } }
 :global(html[data-motion="reduced"]) .light, :global(html[data-motion="reduced"]) .headlineLight { display: none; }
 
-/* The real first chapter is the view through the corridor. The static document
-   keeps ordinary reading order until pointer and motion preferences allow staging. */
-.track { position: relative; background: var(--deep); --passage-distance: 120svh; }
+/* The real first chapter is the view through the corridor. */
+.track { position: relative; background: var(--deep); --passage-distance: 120svh; --passage-start: 0px; }
+.track[data-cinematic="phone"] {
+  --passage-distance: clamp(230px, 66svh, 540px);
+  --passage-start: max(0px, var(--hero-height, 100svh) - 100svh);
+  padding-block-start: var(--passage-start);
+}
 .workAnchor { scroll-margin-top: 0; }
 .plates, .plane, .travel { display: none; }
 .track[data-cinematic] > .pinRail { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.track[data-cinematic] .hero { position: sticky; top: 0; min-height: 100svh; height: max-content; background: transparent; pointer-events: auto; }
+.track[data-cinematic] .hero { position: sticky; top: calc(-1 * var(--passage-start)); min-height: 100svh; height: max-content; background: transparent; pointer-events: auto; }
 .track[data-cinematic] .hero::after { opacity: var(--base-opacity, 1); }
 .track[data-cinematic][data-arrived="true"] .hero { visibility: hidden; pointer-events: none; }
 .track[data-cinematic] .artwork {
@@ -142,14 +151,16 @@
   transform-origin: 50% 50%;
 }
 .track[data-cinematic] .landing { position: sticky; top: 0; opacity: var(--chapter-opacity, 0); }
+.track[data-cinematic="phone"] .landing { display: grid; align-items: center; min-height: 100svh; background: var(--petrol); }
 .track[data-cinematic]:not([data-chapter-ready]) .landing,
 .track[data-cinematic][data-chapter-ready] .hero { pointer-events: none; }
-.track[data-cinematic] .workAnchor { position: absolute; top: var(--passage-distance); }
+.track[data-cinematic] .workAnchor { position: absolute; top: calc(var(--passage-start) + var(--passage-distance)); }
+.track[data-cinematic="phone"] .workAnchor { scroll-margin-top: calc(-1 * var(--page-scroll-offset)); }
 .track[data-cinematic] .travel { display: block; height: var(--passage-distance); pointer-events: none; }
 .track[data-cinematic] .content, .track[data-cinematic] .bottom { opacity: var(--copy-opacity, 1); transform: translateY(var(--copy-rise, 0)); }
 .track[data-cinematic] .plates { display: contents; }
 .track[data-cinematic] .plane {
-  position: absolute; display: block; inset: 0; pointer-events: none; background-position: center; background-size: cover;
+  position: absolute; display: block; inset: 0; pointer-events: none; background: var(--desktop-plane, none) center / cover;
   transform: translate3d(var(--slide, 0px), 0, 0) scale(var(--push, 1.06)); transform-origin: center;
   opacity: var(--plate-opacity, 0); z-index: -1;
 }
@@ -159,3 +170,19 @@
 .track[data-cinematic] .plane[data-plane="right-glass"] { z-index: 3; opacity: var(--glass-opacity, 0); }
 .plane[data-plane="left-glass"] { --slide: var(--near-left); }
 .plane[data-plane="right-glass"] { --slide: var(--near-right); }
+
+/* Reuse the art-directed poster on phones. The cut follows the lit doorway. */
+.track[data-cinematic="phone"] .plane {
+  background-image: var(--phone-poster, none);
+  background-position: var(--scene-position-desktop);
+}
+.track[data-cinematic="phone"] .plane[data-plane="far-left"] {
+  clip-path: polygon(0 0, 65% 0, 65% 75%, 57% 100%, 0 100%);
+}
+.track[data-cinematic="phone"] .plane[data-plane="far-right"] {
+  clip-path: polygon(64.9% 0, 100% 0, 100% 100%, 56.9% 100%, 64.9% 75%);
+}
+.track[data-cinematic="phone"] .plane:is([data-plane="left-glass"], [data-plane="right-glass"]) { display: none; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .track[data-cinematic="phone"] .plane { background-position: var(--scene-position-mobile); }
+}

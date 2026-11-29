@@ -25,7 +25,7 @@
 }
 .acmStat {
   position: absolute; inset: auto auto 2.6% 5%; margin: 0; display: flex; align-items: baseline;
-  gap: 10px; color: #fff3e4; font-size: clamp(12px, 1.2vw, 18px);
+  gap: 10px; color: #fff3e4; font-size: clamp(14px, 1.2vw, 18px);
   text-shadow: 0 1px 4px #271c29;
 }
 .acmStat strong { font-size: clamp(26px, 3.3vw, 52px); line-height: 1; font-family: Bodoni Moda, Georgia, serif; font-weight: 500; }
@@ -44,7 +44,7 @@
   display: block; font: 600 clamp(72px, 10vw, 180px)/.87 Space Grotesk, sans-serif;
   font-variant-numeric: tabular-nums; letter-spacing: -.085em; margin-left: -.045em;
 }
-.reach { margin: clamp(18px, 2vw, 32px) 0 0; padding-top: 12px; border-top: 1px solid #dfefdd80; font-size: clamp(12px, 1.12vw, 17px); }
+.reach { margin: clamp(18px, 2vw, 32px) 0 0; padding-top: 12px; border-top: 1px solid #dfefdd80; font-size: clamp(14px, 1.12vw, 17px); }
 .reach span { margin-inline: .35em; }
 .surgeScreen { border: 1px solid #e2ead6a8; box-shadow: 0 12px 40px #00150a80; }
 .adobe { display: grid; grid-template-columns: 1.55fr 1fr; background: #e6e1d3; color: #112d26; }
@@ -62,8 +62,8 @@
 .awardName { margin-top: 8px; font-size: clamp(14px, 1.2vw, 19px); }
 .pipeline { padding: 0; margin: clamp(16px, 2.5vw, 38px) 0 0; list-style: none; }
 .pipeline li { padding: clamp(7px, .8vw, 14px) 0; border-top: 1px solid #12342840; display: grid; grid-template-columns: .68fr 1.45fr; align-items: baseline; gap: 10px; }
-.pipeline span { font-size: 12px; letter-spacing: .04em; color: #466050; }
-.pipeline strong, .pipeline code { font-size: clamp(13px, 1.05vw, 17px); font-weight: 500; line-height: 1.35; }
+.pipeline span { font-size: 14px; color: #466050; }
+.pipeline strong, .pipeline code { font-size: clamp(14px, 1.05vw, 17px); font-weight: 500; line-height: 1.35; }
 @media (max-width: 800px) {
   .surge { grid-template-columns: 1fr 1fr; gap: 18px; min-height: 42vw; }
   .adobe { grid-template-columns: 1fr; }

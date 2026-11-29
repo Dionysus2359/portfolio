@@ -45,7 +45,7 @@ export function StudioHero({ children }: { children: ReactNode }) {
           <p className={styles.descriptor}>{studio.descriptor}</p>
           <div className={styles.actions}>
             <SectionNavLink section="work" className={styles.cta}>{studio.cta}<span data-magnetic><Arrow /></span></SectionNavLink>
-            <SectionNavLink section="services" className={styles.servicesLink}>Services</SectionNavLink>
+            <SectionNavLink section="services" className={`${styles.cta} ${styles.servicesLink}`}>Services</SectionNavLink>
           </div>
         </div>
       </div>
@@ -68,7 +68,7 @@ export function StudioHero({ children }: { children: ReactNode }) {
         <h2 className="sr-only">Selected work</h2>
         {children}
       </section>
-      <div className={styles.travel} aria-hidden="true" />
+      <div className={styles.travel} data-passage-travel aria-hidden="true" />
     </div>
   );
 }
