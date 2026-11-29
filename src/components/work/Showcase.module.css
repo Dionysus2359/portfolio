@@ -1,0 +1,107 @@
+.acm, .surge, .adobe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.acm img, .surge img, .adobe img { display: block; width: 100%; height: auto; }
+.acm {
+  padding: clamp(24px, 3.3vw, 64px) 13% clamp(48px, 4.4vw, 80px) 7%;
+  background: radial-gradient(ellipse at 78% 8%, #9683a7, transparent 62%), linear-gradient(145deg, #222534, #665378 58%, #a58bad);
+}
+.acmDesktop {
+  width: min(91%, 86svh);
+  margin-inline: auto;
+  border: 1px solid #c6a9e285;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 16px 50px #19162870;
+}
+.acm .cloud { position: absolute; top: 2%; right: -3%; width: 25%; opacity: .72; z-index: -1; image-rendering: pixelated; }
+.acm .acmPhone {
+  position: absolute; width: min(14%, 16.5svh); bottom: 4.5%; right: 11%;
+  border: clamp(2px, .3vw, 5px) solid #25202b; border-radius: 8% / 4%;
+  box-shadow: 0 12px 32px #19162890;
+}
+.acmStat {
+  position: absolute; inset: auto auto 2.6% 5%; margin: 0; display: flex; align-items: baseline;
+  gap: 10px; color: #fff3e4; font-size: clamp(12px, 1.2vw, 18px);
+  text-shadow: 0 1px 4px #271c29;
+}
+.acmStat strong { font-size: clamp(26px, 3.3vw, 52px); line-height: 1; font-family: Bodoni Moda, Georgia, serif; font-weight: 500; }
+.surge {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); align-items: end;
+  gap: clamp(26px, 4vw, 84px); padding: clamp(30px, 4vw, 72px);
+  min-height: clamp(340px, 34vw, 640px); background: #142d27; color: #fff7e6;
+}
+.film, .film::after, .film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film { z-index: -1; }
+.film img, .film video { object-fit: cover; object-position: center; }
+.film::after { content: ""; background: linear-gradient(90deg,#061511ad,transparent 82%),linear-gradient(0deg,#031a16ec 0%,#07161177 52%,#07161130 100%); }
+.surgeNumbers { align-self: end; }
+.registrations { display: grid; gap: 12px; margin: 0; font-size: clamp(17px, 2vw, 32px); line-height: 1.1; }
+.registrations strong {
+  display: block; font: 600 clamp(72px, 10vw, 180px)/.87 Space Grotesk, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: -.085em; margin-left: -.045em;
+}
+.reach { margin: clamp(18px, 2vw, 32px) 0 0; padding-top: 12px; border-top: 1px solid #dfefdd80; font-size: clamp(12px, 1.12vw, 17px); }
+.reach span { margin-inline: .35em; }
+.surgeScreen { border: 1px solid #e2ead6a8; box-shadow: 0 12px 40px #00150a80; }
+.adobe { display: grid; grid-template-columns: 1.55fr 1fr; background: #e6e1d3; color: #112d26; }
+.stage { align-self: center; }
+.audit { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 2.5vw, 56px); }
+.firstPlace {
+  margin: 0;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(36px, 4.9vw, 86px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  color: #8a2a22;
+}
+.awardName { margin-top: 8px; font-size: clamp(14px, 1.2vw, 19px); }
+.pipeline { padding: 0; margin: clamp(16px, 2.5vw, 38px) 0 0; list-style: none; }
+.pipeline li { padding: clamp(7px, .8vw, 14px) 0; border-top: 1px solid #12342840; display: grid; grid-template-columns: .68fr 1.45fr; align-items: baseline; gap: 10px; }
+.pipeline span { font-size: 12px; letter-spacing: .04em; color: #466050; }
+.pipeline strong, .pipeline code { font-size: clamp(13px, 1.05vw, 17px); font-weight: 500; line-height: 1.35; }
+@media (max-width: 800px) {
+  .surge { grid-template-columns: 1fr 1fr; gap: 18px; min-height: 42vw; }
+  .adobe { grid-template-columns: 1fr; }
+  .audit { display: grid; grid-template-columns: .8fr 1fr; gap: 4px 24px; align-items: center; }
+  .pipeline { margin: 0; grid-column: 2; grid-row: 1 / 3; }
+  .awardName { align-self: start; margin: 0; }
+}
+@media (max-width: 600px) {
+  .acm { padding: 22px 11% 48px 4%; }
+  .acmDesktop { width: 100%; border-radius: 4px; }
+  .acm .acmPhone { right: 3%; bottom: 9%; width: 21%; }
+  .acmStat { bottom: 5%; left: 4%; }
+  .surge { grid-template-columns: 1fr; padding: 24px; min-height: 0; }
+  .surgeScreen { width: 72%; margin-left: auto; }
+  .audit { display: block; }
+  .awardName { margin-top: 6px; }
+  .pipeline { margin-top: 22px; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-motion="full"]) .acmPhone,
+    :global(html[data-motion="full"]) .cloud,
+    :global(html[data-motion="full"]) .pipeline li,
+    :global(html[data-motion="full"]) .surgeScreen {
+      animation: assemble linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+    .cloud { --travel: -22px; }
+    .acmPhone { --travel: 42px; }
+    .pipeline li:nth-child(2) { --travel: 22px; }
+    .pipeline li:nth-child(3) { --travel: 36px; }
+    @keyframes assemble { from { translate: 0 var(--travel, 16px); } to { translate: 0 0; } }
+  }
+}
+
+.acm .quest { position: absolute; width: 13%; max-width: 160px; right: 4%; top: 6%; transform: rotate(6deg); filter: drop-shadow(0 7px 12px #1b132c55); }
+@supports (animation-timeline: view()) {
+  :global(html[data-motion="full"]) .quest { --travel: -25px; animation: assemble linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+}
+@media (max-width: 600px) { .acm .quest { width: 14%; right: 2%; top: 5%; } }

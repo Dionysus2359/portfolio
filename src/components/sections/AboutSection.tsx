@@ -24,11 +24,10 @@ export function AboutSection() {
         {profile.portrait && <Photo photo={profile.portrait} portrait />}
       </div>
       <div className={styles.aboutContent}>
-        <h2 data-reveal>
-          A curious mind.
-          <br />A builder’s instinct.
-          <br />
-          <span className="serif">A thing for the details.</span>
+        <h2 className="display-mask">
+          <span data-reveal data-reveal-line>A curious mind.</span>
+          <span data-reveal data-reveal-line>A builder’s instinct.</span>
+          <span className="serif" data-reveal data-reveal-line>A thing for the details.</span>
         </h2>
         <div className={styles.aboutCopy}>
           <p data-reveal>

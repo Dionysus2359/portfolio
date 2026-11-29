@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { useMotionPreferences } from "@/components/motion/MotionPreferences";
 import { EXPERIENCE_READY } from "@/lib/readiness";
 
+import { mountPassage } from "./passage";
+
 let entered = false;
 
 export function StudioHeroMotion() {
@@ -14,6 +16,7 @@ export function StudioHeroMotion() {
     const root = marker.current?.closest<HTMLElement>("[data-studio-hero]");
     if (!root) return;
     const hero = root;
+    const releasePassage = mountPassage(hero);
     const art = hero.querySelector<HTMLElement>("[data-studio-art]")!;
     const image = hero.querySelector<HTMLImageElement>("[data-studio-image]")!;
     const light = hero.querySelector<HTMLElement>("[data-studio-light]")!;
@@ -50,6 +53,10 @@ export function StudioHeroMotion() {
     const move = (event: PointerEvent) => {
       if (!fine.matches || !visible || document.hidden || (window.__omExperience && window.__omExperience.phase !== "ready")) return;
       const rect = hero.getBoundingClientRect();
+      if (hero.inert || event.pointerType === "touch" || event.clientX < rect.left || event.clientX >= rect.right || event.clientY < rect.top || event.clientY >= rect.bottom) {
+        if (inside) clearPointer();
+        return;
+      }
       targetX = event.clientX - rect.left; targetY = event.clientY - rect.top;
       if (!inside) { x = targetX; y = targetY; }
       inside = true; hero.style.setProperty("--light-alpha", "1"); requestFrame();
@@ -64,8 +71,9 @@ export function StudioHeroMotion() {
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (!visible) stop(); });
     observer.observe(hero); syncImage();
     image.addEventListener("load", syncImage);
-    hero.addEventListener("pointermove", move, { passive: true }); hero.addEventListener("pointerleave", clearPointer);
-    window.addEventListener("resize", resize); window.addEventListener("scroll", clearPointer, { passive: true });
+    document.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", clearPointer);
+    window.addEventListener("resize", resize);
     window.addEventListener("blur", stop); fine.addEventListener("change", resize);
     document.addEventListener("visibilitychange", visibility);
     // Prepare the original entrance under the curtain, then play it once it leaves.
@@ -82,7 +90,7 @@ export function StudioHeroMotion() {
         let timeline: gsap.core.Timeline;
         const context = gsap.context(() => {
           timeline = gsap.timeline({ paused: true });
-          timeline.fromTo("[data-studio-line]", { y: 24, opacity: .3 }, { y: 0, opacity: 1, duration: .85, stagger: .08, ease: "power3.out", clearProps: "transform,opacity" }, 0);
+          timeline.fromTo("[data-studio-title]", { y: 22, opacity: .5 }, { y: 0, opacity: 1, duration: .85, ease: "power3.out", clearProps: "transform,opacity" }, 0);
           timeline.fromTo("[data-studio-detail]", { y: 12, opacity: .4 }, { y: 0, opacity: 1, duration: .7, delay: .15, stagger: .1, clearProps: "transform,opacity" }, 0);
         }, hero);
         const reveal = () => context.revert();
@@ -94,10 +102,10 @@ export function StudioHeroMotion() {
       }).catch(() => { /* Server-rendered composition stays visible. */ });
     }
     return () => {
-      disposed = true; stop(); entranceCleanup?.(); observer.disconnect();
+      disposed = true; releasePassage(); stop(); entranceCleanup?.(); observer.disconnect();
       image.removeEventListener("load", syncImage);
-      hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", clearPointer);
-      window.removeEventListener("resize", resize); window.removeEventListener("scroll", clearPointer);
+      document.removeEventListener("pointermove", move); document.documentElement.removeEventListener("pointerleave", clearPointer);
+      window.removeEventListener("resize", resize);
       window.removeEventListener("blur", stop); fine.removeEventListener("change", resize);
       document.removeEventListener("visibilitychange", visibility); light.style.removeProperty("background-image");
       ["--light-alpha", "--light-x", "--light-y"].forEach(key => hero.style.removeProperty(key));

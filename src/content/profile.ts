@@ -9,12 +9,13 @@ export const profile = {
   resume: "/om-tiwari-resume.pdf",
   civicsUnplugged: "https://www.cusociety.com/civics-unplugged",
   recommendation: "https://drive.google.com/file/d/1p05LZVr7jz8vYPH9Fwmp3c8R0dk287OE/view?usp=drive_link",
-  portrait: null as EditorialPhoto | null,
+  portrait: {
+    src: "/media/about/om-arch-1080.webp",
+    alt: "Om under a carved stone arch overlooking the water",
+    width: 1080,
+    height: 1440,
+    widths: [480, 768, 1080],
+    crop: { desktop: "50% 45%", mobile: "50% 45%" },
+  } satisfies EditorialPhoto,
   heroPortrait: false,
 };
-
-// Add only supplied, approved photographs. No placeholder path is requested.
-export const pendingPhotography = [
-  "Editorial portrait for About",
-  "Two or three Adobe presentation, team or award photographs, with captions and credits",
-] as const;

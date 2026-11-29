@@ -136,12 +136,21 @@ export const projects: PortfolioProject[] = [
     ],
     technologies: ["Python", "Structured reports", "Agent workflows"],
     poster: {
+      src: "/media/projects/adobe/stage-1800.webp",
+      alt: "Finalists and presenters on stage beneath the Adobe University Hackathon 2026 screen",
+      width: 1800,
+      height: 1013,
+      widths: [720, 1200, 1800],
+      kind: "photograph",
+      caption: "Adobe University Hackathon 2026 · Grand finale",
+    },
+    screenshots: [{
       src: "/media/projects/adobe/workflow.svg",
-      alt: "Original process diagram explaining the real audit architecture: acquire once, analyse evidence, prioritise findings, recommend actions",
+      alt: "The audit workflow from a shared website snapshot to validated findings and a repair plan",
       width: 1440,
       height: 900,
-      kind: "process-diagram",
-    },
+      caption: "One website snapshot feeds the audit stages and repair export.",
+    }],
     accent: "#a4bfb0",
     problem:
       "A list of warnings is only useful when someone can understand the evidence behind it and decide what to fix. This team project connects a bounded website acquisition to structured findings and recommendations.",
@@ -159,7 +168,15 @@ export const projects: PortfolioProject[] = [
         body: "Each repair export pairs a recommended change with its affected pages and acceptance checks, so the site owner can verify the result.",
       },
     ],
-    photographs: [],
+    photographs: [{
+      src: "/media/projects/adobe/presentation-1440.webp",
+      alt: "A prize presentation at the Adobe University Hackathon grand finale",
+      width: 1440,
+      height: 1080,
+      widths: [640, 960, 1440],
+      crop: { desktop: "center", mobile: "center" },
+      caption: "Prize presentation at the 2026 grand finale.",
+    }],
   },
 ];
 

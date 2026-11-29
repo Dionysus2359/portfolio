@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <article className={styles.document} data-arrival>
-      <span className="eyebrow muted">Last updated / 29 October 2026</span>
+      <span className="eyebrow muted">Last updated / 29 November 2026</span>
       <h1>
         A little clarity
         <br />
@@ -37,12 +37,14 @@ export default function PrivacyPage() {
       </p>
       <h2>Contacting me</h2>
       <p>
-        The contact form prepares an email draft locally in your browser. Form
-        details are not submitted to this website, saved in browser storage or
-        sent to this website’s server. Choosing “Open in Gmail” passes the draft
-        to Google in a new browser tab; “Use email app” hands it to your configured
-        email app. You can review and send it there, or copy the text into another
-        service. Your email provider handles drafts and emails you choose to send.
+        When you submit an enquiry, your browser sends your name, email, message
+        and any project type, timeline or budget you enter to Web3Forms. It
+        processes the submission and forwards it to my inbox. Web3Forms may
+        process technical information, including your IP address, for security
+        and spam prevention. See the{" "}
+        <a href="https://web3forms.com/privacy">Web3Forms privacy policy</a>.
+        The portfolio does not save form contents in browser storage. If you use
+        the direct email link, your email provider handles your message.
       </p>
       <p>
         When you email me, I use your message and contact details to respond and

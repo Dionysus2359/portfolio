@@ -64,7 +64,7 @@ export function ContactSectionMotion() {
     };
     const scroll = () => { if (active) update(); };
     const visibility = () => { if (document.hidden) stop(); };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (!visible) stop(); });
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) section.dataset.illuminated = ""; else stop(); });
     observer.observe(section);
     section.addEventListener("pointerenter", move, { passive: true });
     section.addEventListener("pointermove", move, { passive: true });
@@ -76,7 +76,7 @@ export function ContactSectionMotion() {
     document.addEventListener("visibilitychange", visibility);
     fine.addEventListener("change", stop);
     return () => {
-      stop(); observer.disconnect();
+      stop(); delete section.dataset.illuminated; observer.disconnect();
       section.removeEventListener("pointerenter", move);
       section.removeEventListener("pointermove", move);
       section.removeEventListener("pointerleave", reset);

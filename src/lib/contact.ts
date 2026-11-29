@@ -1,33 +1,25 @@
-export interface Enquiry {
-  name: string;
-  email: string;
-  message: string;
-  projectType: string;
-  timeline: string;
-  budget: string;
-}
-export function createEmailDraft(email: string, enquiry: Enquiry) {
-  const name = enquiry.name.trim().replace(/[\r\n]+/g, " ");
-  const subject = `Website enquiry${name ? ` from ${name}` : ""}`;
-  const body = [
-    `Hi Om,`,
-    ``,
-    enquiry.message.trim(),
-    ``,
-    `Name: ${name}`,
-    `Reply to: ${enquiry.email.trim()}`,
-    ...(enquiry.projectType ? [`Project: ${enquiry.projectType}`] : []),
-    ...(enquiry.timeline ? [`Timeline: ${enquiry.timeline}`] : []),
-    ...(enquiry.budget ? [`Budget: ${enquiry.budget}`] : []),
-  ].join("\n");
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return {
-    to: email,
-    subject,
-    body,
-    text: `To: ${email}\nSubject: ${subject}\n\n${body}`,
-    mailto,
-    // Google's mailto handler also opens directly, without a default mail app.
-    gmail: `https://mail.google.com/mail/?extsrc=mailto&url=${encodeURIComponent(mailto)}`,
-  };
+export const submissionUrl = "https://api.web3forms.com/submit";
+
+export async function submitEnquiry(data: FormData) {
+  const payload = new FormData();
+  for (const [field, value] of data) payload.set(field, String(value).trim());
+
+  let response: Response;
+  let result;
+  try {
+    response = await fetch(submissionUrl, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: payload,
+      signal: AbortSignal.timeout(20000),
+    });
+    result = await response.json();
+  } catch {
+    throw new Error("Delivery could not be confirmed. Your details are still here. Check your connection or email me directly.");
+  }
+  if (!response.ok || result?.success !== true) {
+    throw new Error(response.status === 429
+      ? "Too many enquiries were sent recently. Please try again later or email me directly."
+      : "The form service could not accept your enquiry. Please try again or email me directly.");
+  }
 }

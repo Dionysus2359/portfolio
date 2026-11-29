@@ -149,14 +149,6 @@ export function MotionDirector() {
             }
 
             if (desktop) {
-              const hero = document.querySelector<HTMLElement>("[data-studio-hero]");
-              if (hero) {
-                gsap.to(hero, {
-                  "--exit-y": "16px",
-                  ease: "none",
-                  scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .5 },
-                });
-              }
               for (const frame of gsap.utils.toArray<HTMLElement>(
                 "[data-media-drift]",
               )) {

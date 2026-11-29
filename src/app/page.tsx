@@ -2,6 +2,7 @@ import { StudioHero } from "@/components/studio/StudioHero";
 import { ProjectChapter } from "@/components/work/ProjectChapter";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ExperimentsSection } from "@/components/sections/ExperimentsSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { projects } from "@/content/projects";
 import { profile } from "@/content/profile";
@@ -36,26 +37,15 @@ export default function Home() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <StudioHero />
-      <section className={styles.work} id="work">
-        <div className={styles.sectionHeading} data-reveal-group>
-          <div>
-            <span className="eyebrow muted" data-reveal>Selected work</span>
-            <h2>
-              <span className={styles.headingLine}><span data-reveal data-reveal-line>A little character.</span></span>
-              <span className={styles.headingLine}><span className="serif" data-reveal data-reveal-line>A lot of intent.</span></span>
-            </h2>
-          </div>
-          <p data-reveal>
-            Different challenges, a shared belief:
-            <br />
-            the details make the difference.
-          </p>
-        </div>
-        {projects.map((project) => (
+      <StudioHero>
+        <ProjectChapter project={projects[0]} />
+      </StudioHero>
+      <section className={styles.work} aria-label="More selected work">
+        {projects.slice(1).map((project) => (
           <ProjectChapter key={project.slug} project={project} />
         ))}
       </section>
+      <ServicesSection />
       <AboutSection />
       <ExperimentsSection />
       <ContactSection />

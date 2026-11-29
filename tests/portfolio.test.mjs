@@ -1,36 +1,30 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
-import { createEmailDraft } from "../src/lib/contact.ts";
+import { submitEnquiry, submissionUrl } from "../src/lib/contact.ts";
 import { projects } from "../src/content/projects.ts";
 import { studio } from "../src/content/studio.ts";
 import sharp from "sharp";
 import { siteOrigin } from "../src/lib/site-origin.ts";
 import { parseMotionChoice, shouldReduceMotion } from "../src/lib/motion.ts";
 
-test("email drafts encode visitor text without creating extra mail headers", () => {
-  const draft = createEmailDraft("omtiwari2359@gmail.com", {
-    name: "A & B\nBcc: other@example.com",
-    email: "visitor@example.com",
-    message: "A website? Budget ₹6,000 & a gallery.\nPlease call it ‘Pulse’.",
-    projectType: "Website redesign",
-    timeline: "Flexible",
-    budget: "₹6,000",
+test("contact submission forwards the enquiry and requires explicit provider acceptance", async (t) => {
+  const data = new FormData();
+  data.set("name", "  Visitor  ");
+  data.set("message", "A website redesign");
+  const fetchMock = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, submissionUrl);
+    assert.equal(options.method, "POST");
+    assert.equal(options.body.get("name"), "Visitor");
+    return Response.json({ success: true });
   });
-  assert.ok(draft.mailto.startsWith("mailto:omtiwari2359@gmail.com?subject="));
-  assert.equal(draft.mailto.split("&").length, 2);
-  const params = new URLSearchParams(draft.mailto.split("?")[1]);
-  assert.match(params.get("body"), /Budget ₹6,000 & a gallery/);
-  assert.match(params.get("body"), /Reply to: visitor@example.com/);
-  assert.equal(params.has("bcc"), false);
-  assert.equal(params.get("subject"), "Website enquiry from A & B Bcc: other@example.com");
-  assert.equal(params.get("subject"), draft.subject);
-  assert.equal(params.get("body"), draft.body);
-  assert.equal(draft.text, `To: ${draft.to}\nSubject: ${draft.subject}\n\n${draft.body}`);
-  const gmail = new URL(draft.gmail);
-  assert.equal(gmail.origin, "https://mail.google.com");
-  assert.equal(gmail.searchParams.get("extsrc"), "mailto");
-  assert.equal(gmail.searchParams.get("url"), draft.mailto);
+  await submitEnquiry(data);
+  fetchMock.mock.mockImplementation(async () => Response.json({ success: false }));
+  await assert.rejects(submitEnquiry(data), /could not accept/);
+  fetchMock.mock.mockImplementation(async () => Response.json({}, { status: 429 }));
+  await assert.rejects(submitEnquiry(data), /Too many/);
+  fetchMock.mock.mockImplementation(async () => { throw new Error("offline"); });
+  await assert.rejects(submitEnquiry(data), /could not be confirmed/);
 });
 
 test("every project has real local media and a complete independent case-study route", async () => {
@@ -81,8 +75,13 @@ test("the exported HTML contains identity, work and contact without executing Ja
     "mailto:omtiwari2359@gmail.com",
   ])
     assert.ok(visibleHtml.includes(text), text);
-  for (const slug of ["acm", "surge", "adobe"])
-    assert.ok(visibleHtml.includes(`/work/${slug}/`));
+  const shortcuts = visibleHtml.match(/<nav\b[^>]*aria-label="Selected projects"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(shortcuts, "the hero exposes project shortcuts before hydration");
+  assert.equal((shortcuts.match(/<a\b/g) || []).length, 3);
+  for (const { slug, shortTitle } of projects) {
+    assert.ok(shortcuts.includes(`href="/work/${slug}/"`));
+    assert.ok(shortcuts.includes(shortTitle));
+  }
   assert.ok(!visibleHtml.includes('data-enhanced="true"'));
   assert.equal((visibleHtml.match(/<h1\b/g) || []).length, 1);
   assert.ok(visibleHtml.includes('<picture>'));
@@ -114,10 +113,11 @@ test("device motion preferences take precedence and invalid stored values fall b
   assert.equal(shouldReduceMotion(false, 'full'), false);
 });
 
-test("contact and recovery pages exist and do not claim email delivery", async () => {
+test("contact and recovery pages include delivery and fallback routes", async () => {
   const contact = await readFile("out/contact/index.html", "utf8");
-  assert.ok(contact.includes("Prepare email draft"));
-  assert.ok(contact.includes("Nothing is sent or stored"));
+  assert.ok(contact.includes("Send enquiry"));
+  assert.ok(contact.includes(submissionUrl));
+  assert.ok(contact.includes("Email me directly"));
   const recovery = await readFile("out/404.html", "utf8");
   assert.ok(recovery.includes("Lost in"));
   await access("out/privacy/index.html");

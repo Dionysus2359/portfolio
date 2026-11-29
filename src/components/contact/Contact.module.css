@@ -71,7 +71,7 @@
 }
 .form .optional {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
 }
 .form input,
@@ -108,66 +108,9 @@
 .formAction > button {
   border: none;
 }
-.formAction > p {
-  font-size: 10px;
-  color: var(--muted);
-}
-.draft {
-  border: 1px solid var(--rule);
-  padding: 25px;
-  background: var(--surface);
-}
-.draft h2 {
-  font-size: 25px;
-  letter-spacing: -0.04em;
-}
-.draft p {
+.delivery {
   font-size: 12px;
   color: var(--muted);
-  max-width: 650px;
-  margin: 12px 0 25px;
-}
-.draftActions {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.draftHeaders {
-  margin: 0 0 25px;
-  padding: 18px 0;
-  border-block: 1px solid var(--rule);
-  font-size: 13px;
-}
-.draftHeaders > div { display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 15px; }
-.draftHeaders > div + div { margin-top: 10px; }
-.draftHeaders dt { color: var(--muted); }
-.draftHeaders dd { margin: 0; overflow-wrap: anywhere; }
-.emailApp { display: inline-flex; align-items: center; gap: 15px; min-height: 44px; font-size: 12px; }
-.emailApp svg { width: 16px; height: 16px; }
-.draft button {
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--muted);
-  padding: 12px 0;
-  font-size: 12px;
-}
-.draft details {
-  margin-top: 25px;
-  font-size: 12px;
-}
-.draft summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: list-item;
-  padding-top: 10px;
-}
-.draft pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
 }
 @media (max-width: 700px) {
   .page {
@@ -200,12 +143,7 @@
   .formAction > button {
     width: 100%;
   }
-  .draft {
-    padding: 20px;
-  }
-  .draft .button-link {
-    font-size: 12px;
-  }
+
 }
 .page { background: radial-gradient(ellipse at 100% 0, #234b3d 0, transparent 55%); }
 .intro h1 { font-family: Bodoni Moda, Georgia, serif; font-weight: 400; letter-spacing: -.055em; color: #ff5149; }
@@ -213,9 +151,21 @@
 .form { border-top: 1px solid var(--rule); padding-top: 40px; }
 .form input::placeholder, .form textarea::placeholder { color: #a7b9ad; }
 .form label > span { color: var(--accent-soft); }
-.formAction > p { font-size: 12px; }
-.draft h2 { font-family: Bodoni Moda, Georgia, serif; font-size: 36px; font-weight: 400; }
 .form input, .form textarea, .form select { transition: border-color 200ms; }
 .form input:focus, .form textarea:focus, .form select:focus { border-bottom-color: var(--accent-soft); }
-:global(html[data-motion="full"]) .draft { animation: draft-ready 300ms ease-out; }
-@keyframes draft-ready { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fields { display: grid; gap: 35px; margin: 0; padding: 0; min-width: 0; border: 0; }
+.formAction button:disabled { opacity: .65; }
+.formAction a, .emailActions button, .emailOptions summary { text-decoration: underline; text-underline-offset: .18em; }
+.emailOptions { margin-top: 6px; }
+.emailOptions summary { width: fit-content; cursor: pointer; }
+.emailOptions summary:hover, .emailActions button:hover { color: var(--accent-soft); }
+.emailPanel { margin-top: 10px; }
+.emailAddress { color: var(--ivory); font-size: 14px; overflow-wrap: anywhere; }
+.emailActions { display: flex; flex-wrap: wrap; column-gap: 18px; align-items: center; }
+.emailActions a, .emailActions button { display: inline-flex; min-height: 36px; align-items: center; }
+.emailActions button { border: 0; background: transparent; padding: 0; }
+.copyFeedback { color: var(--ivory); }
+.feedback { color: var(--ivory); line-height: 1.6; }
+.feedback:empty { margin-block-start: -35px; }
+
+.form input[hidden] { display: none; }

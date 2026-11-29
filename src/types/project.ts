@@ -7,6 +7,7 @@ export interface EditorialPhoto {
   height: number;
   caption?: string;
   credit?: string;
+  widths: readonly number[];
   crop: { desktop: string; mobile: string };
 }
 
@@ -28,7 +29,8 @@ export interface PortfolioProject {
     alt: string;
     width: number;
     height: number;
-    kind: "capture" | "process-diagram";
+    kind: "capture" | "photograph";
+    widths?: readonly number[];
     caption?: string;
   };
   screenshots?: {

@@ -1,0 +1,54 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(38px, 7vw, 132px);
+  padding: clamp(64px, 8vw, 136px) var(--gutter);
+  background: radial-gradient(ellipse at 8% 72%, #234237 0%, transparent 62%), var(--deep);
+  color: var(--ivory);
+}
+.intro > p { color: #e6b9a3; }
+.intro h2 {
+  margin: 20px 0 24px;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(46px, 6.1vw, 108px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.05em;
+}
+.intro h2 span:last-child { color: #b9d0bd; }
+.list { display: grid; gap: 12px; margin: 0; }
+.service {
+  --service-surface: #dce5d2;
+  --service-ink: #193d31;
+  --service-copy: #304e42;
+  --service-accent: #52745a;
+  position: relative;
+  background: var(--service-surface);
+  color: var(--service-ink);
+  padding: clamp(20px, 2.25vw, 34px) clamp(22px, 3vw, 50px);
+}
+.service:nth-child(2) { --service-surface: #ebd3bd; --service-ink: #663525; --service-copy: #634336; --service-accent: #a4533c; }
+.service:nth-child(3) { --service-surface: #ded6e7; --service-ink: #4a375e; --service-copy: #4d4359; --service-accent: #80649a; }
+.service:nth-child(4) { --service-surface: #c7ddd9; --service-ink: #1a4851; --service-copy: #2c5053; --service-accent: #467c83; }
+.service::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--service-accent);
+  transform-origin: top;
+  transform: scaleY(var(--rule-progress, 1));
+}
+.service dt { font-size: clamp(21px, 2.1vw, 34px); line-height: 1.2; letter-spacing: -.035em; font-weight: 500; }
+.service dd { margin: 7px 0 0; color: var(--service-copy); max-width: 53ch; font-size: 15px; }
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-motion="full"]) .service dt { transition: translate var(--time-hover) var(--ease-out); }
+  :global(html[data-motion="full"]) .service:hover dt { translate: 7px; }
+}
+@media (max-width: 767px) {
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .intro h2 { margin: 14px 0; }
+}

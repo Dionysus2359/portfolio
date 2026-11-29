@@ -126,7 +126,8 @@ export default async function ProjectPage({
               A closer look
             </span>
             <h2 data-reveal>
-              Beyond the <span className="serif">first impression.</span>
+              {project.slug === "adobe" ? <>Inside the <span className="serif">audit.</span></> :
+                <>Beyond the <span className="serif">first impression.</span></>}
             </h2>
           </div>
           {project.screenshots.map((screenshot) => (
@@ -189,6 +190,13 @@ export default async function ProjectPage({
       )}
       {project.photographs.length > 0 && (
         <section className={styles.photos} aria-label="Project photography">
+          {project.slug === "adobe" && (
+            <div data-reveal-group>
+              <h2 data-reveal>First place at the grand finale.</h2>
+              <p data-reveal>Our three-person team presented the Brand AI-Readiness Audit at the Adobe India Hackathon 2026.</p>
+              <a className="text-link" href={project.certificateUrl}>View award certificate <Arrow diagonal /></a>
+            </div>
+          )}
           {project.photographs.map((photo) => (
             <Photo key={photo.src} photo={photo} />
           ))}

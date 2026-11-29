@@ -1,12 +1,28 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
-export function SectionNavLink({ section, children }: { section: "work" | "about"; children: string }) {
-  const onHome = usePathname() === "/";
-  // Native same-document anchors also scroll when the fragment is already active.
-  return onHome
-    ? <a href={`#${section}`}>{children}</a>
-    : <Link href={`/#${section}`}>{children}</Link>;
+export function SectionNavLink({ section, className, children }: {
+  section: "work" | "about" | "services";
+  className?: string;
+  children: ReactNode;
+}) {
+  const fragment = `#${section}`;
+  return (
+    <Link
+      href={`/${fragment}`}
+      className={className}
+      onNavigate={(event) => {
+        // A repeat click should still return to the section after manual scrolling.
+        if (location.pathname !== "/" || location.hash !== fragment) return;
+        const target = document.getElementById(section);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView();
+      }}
+    >
+      {children}
+    </Link>
+  );
 }

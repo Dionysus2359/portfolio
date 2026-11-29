@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { PortfolioProject } from "@/types/project";
 import { Arrow } from "@/components/layout/Icons";
-import { ProjectMedia } from "./ProjectMedia";
+import { ChapterShowcase } from "./ChapterShowcase";
 import styles from "./Work.module.css";
 
 export function ProjectChapter({ project }: { project: PortfolioProject }) {
   return (
     <article
       className={styles.chapter}
+      data-project={project.slug}
       id={`project-${project.slug}`}
       style={{ "--project-accent": project.accent } as CSSProperties}
     >
@@ -22,7 +23,7 @@ export function ProjectChapter({ project }: { project: PortfolioProject }) {
           className={styles.projectTitle}
           data-reveal
         >
-          <h3>{project.title}</h3>
+          <h3><span className={styles.headingLine}><span data-reveal data-reveal-line>{project.title}</span></span></h3>
           <span className={styles.roundArrow}>
             <span data-magnetic>
               <Arrow diagonal />
@@ -30,13 +31,14 @@ export function ProjectChapter({ project }: { project: PortfolioProject }) {
           </span>
         </Link>
       </div>
-      <Link
-        href={`/work/${project.slug}/`}
-        className={styles.mediaLink}
-      >
-        <span className="sr-only">Explore the {project.title} case study. </span>
-        <ProjectMedia project={project} />
-      </Link>
+      <div className={styles.mediaLink}>
+        <ChapterShowcase project={project} />
+        <Link
+          href={`/work/${project.slug}/`}
+          className={styles.showcaseLink}
+          aria-label={`Explore the ${project.title} case study`}
+        />
+      </div>
       <div className={styles.chapterBottom} data-reveal-group>
         <p data-reveal>{project.summary}</p>
         <div data-reveal>
