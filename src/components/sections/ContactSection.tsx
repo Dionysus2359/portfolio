@@ -16,7 +16,7 @@ export function ContactSection() {
           <h2>
             Good things start
             <br />
-            with a <span className="serif">conversation.</span>
+            with a <span className={`serif ${styles.contactWord}`} data-contact-word>conversation.</span>
           </h2>
         </div>
         <span>

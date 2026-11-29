@@ -64,8 +64,21 @@ export function ContactSectionMotion() {
     };
     const scroll = () => { if (active) update(); };
     const visibility = () => { if (document.hidden) stop(); };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) section.dataset.illuminated = ""; else stop(); });
+    const word = section.querySelector<HTMLElement>("[data-contact-word]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === section) {
+          visible = entry.isIntersecting;
+          if (visible) section.dataset.illuminated = "";
+          else stop();
+        } else if (entry.intersectionRatio >= .7) {
+          section.dataset.contactWordSeen = "";
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: [0, .7] });
     observer.observe(section);
+    if (word) observer.observe(word);
     section.addEventListener("pointerenter", move, { passive: true });
     section.addEventListener("pointermove", move, { passive: true });
     section.addEventListener("pointerleave", reset);
@@ -76,7 +89,10 @@ export function ContactSectionMotion() {
     document.addEventListener("visibilitychange", visibility);
     fine.addEventListener("change", stop);
     return () => {
-      stop(); delete section.dataset.illuminated; observer.disconnect();
+      stop();
+      delete section.dataset.illuminated;
+      delete section.dataset.contactWordSeen;
+      observer.disconnect();
       section.removeEventListener("pointerenter", move);
       section.removeEventListener("pointermove", move);
       section.removeEventListener("pointerleave", reset);

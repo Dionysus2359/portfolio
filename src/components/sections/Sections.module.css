@@ -337,3 +337,30 @@
 .contact::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(112deg, transparent 45%, #e6d8aa26 50%, transparent 54%); }
 :global(html[data-motion="full"]) .contact[data-illuminated]::after { animation: closing-light 1.2s var(--ease-out) both; }
 @keyframes closing-light { from { opacity: 0; transform: translateX(-30%); } 45% { opacity: .8; } to { opacity: 0; transform: translateX(35%); } }
+
+.contactWord { position: relative; display: inline-block; color: #ff5149; }
+.contactWord::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.12em;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-soft), var(--ivory));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s var(--ease-out);
+}
+.contactTitle:is(:hover, :focus-visible) .contactWord::after { transform: scaleX(1); }
+
+@supports (background-clip: text) {
+  :global(html[data-motion="full"]) .contact[data-contact-word-seen] .contactWord {
+    background-image: linear-gradient(105deg, #ff5149 32%, #ff8c6b 44%, var(--ivory) 50%, #ff8c6b 56%, #ff5149 68%);
+    background-size: 360% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: contact-word-light 1.05s cubic-bezier(.45, 0, .42, 1) .22s both;
+  }
+  @keyframes contact-word-light {
+    from { background-position: 100% center; }
+    to { background-position: 0% center; }
+  }
+}
